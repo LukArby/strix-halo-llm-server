@@ -43,16 +43,17 @@ for f in ROOT.rglob("*"):
 import importlib.util
 import xml.dom.minidom
 
-spec = importlib.util.spec_from_file_location("make_diagrams", ROOT / "tools" / "make_diagrams.py")
-md_mod = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(md_mod)
-for d in md_mod.DIAGRAMS:
-    for ext, render in ((".svg", md_mod.svg), (".drawio", md_mod.drawio)):
-        f = ROOT / "docs" / "images" / (d["name"] + ext)
-        if not f.exists() or f.read_text(encoding="utf-8") != render(d):
-            errors.append(f"docs/images/{f.name}: out of date, run tools/make_diagrams.py")
-        else:
-            xml.dom.minidom.parse(str(f))
+for script in ("make_diagrams.py", "make_memory_map.py"):
+    spec = importlib.util.spec_from_file_location(script[:-3], ROOT / "tools" / script)
+    md_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(md_mod)
+    for d in md_mod.DIAGRAMS:
+        for ext, render in ((".svg", md_mod.svg), (".drawio", md_mod.drawio)):
+            f = ROOT / "docs" / "images" / (d["name"] + ext)
+            if not f.exists() or f.read_text(encoding="utf-8") != render(d):
+                errors.append(f"docs/images/{f.name}: out of date, run tools/{script}")
+            else:
+                xml.dom.minidom.parse(str(f))
 
 for e in errors:
     print("ERROR:", e)
