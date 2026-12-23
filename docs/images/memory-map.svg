@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="Memory map: 48 GiB of BIOS carve-out plus 36 GiB of GTT borrowed from the 46 GiB the operating system sees give the GPU 84 GiB; a 59 GiB model fills the carve-out first and spills 11 GiB into GTT">
+<style>.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}.t{font-size:19px;font-weight:700;fill:#e6edf3}.s{font-size:13px;fill:#8b949e}.l{font-size:14px;fill:#8b949e}.b{font-size:16px;font-weight:700;fill:#e6edf3}.h{font-size:14px;fill:#8b949e;letter-spacing:2px}.k{font-size:16px;font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1c2430"/></pattern></defs>
+<rect width="1200" height="470" rx="14" fill="#0a0e13"/><rect width="1200" height="470" rx="14" fill="url(#g)"/>
+<rect x="1" y="1" width="1198" height="468" rx="14" fill="none" stroke="#30363d" stroke-width="2"/>
+<rect x="60" y="130" width="547" height="90" rx="6" fill="#56d4dd"/><text x="334" y="181" text-anchor="middle" class="f k" fill="#0a0e13">VRAM carve-out  48 GiB</text>
+<rect x="611" y="130" width="410" height="90" rx="6" fill="#d29922"/><text x="816" y="181" text-anchor="middle" class="f k" fill="#0a0e13">GTT  36 GiB</text>
+<rect x="1025" y="130" width="111" height="90" rx="6" fill="#30363d"/><text x="1081" y="181" text-anchor="middle" class="f k" fill="#e6edf3">10 GiB</text>
+<rect x="60" y="345" width="536" height="40" rx="6" fill="#56d4dd"/><text x="328" y="371" text-anchor="middle" class="f k" fill="#0a0e13">47 GiB</text>
+<rect x="611" y="345" width="122" height="40" rx="6" fill="#d29922"/><text x="673" y="371" text-anchor="middle" class="f k" fill="#0a0e13">11 GiB</text>
+<path d="M60 112L60 100L1021 100L1021 112" fill="none" stroke="#8b949e" stroke-width="2"/><text x="543" y="90" text-anchor="middle" class="f b">the GPU can allocate 84 GiB</text>
+<path d="M611 232L611 244L1136 244L1136 232" fill="none" stroke="#8b949e" stroke-width="2"/><text x="876" y="266" text-anchor="middle" class="f b">the operating system sees 46 GiB</text>
+<text x="60" y="50" class="f h">GPU MEMORY ON A 96 GB STRIX HALO</text>
+<text x="60" y="262" class="f l">set in the BIOS, invisible to the OS</text>
+<text x="611" y="296" class="f l">lent to the GPU on demand: amdgpu.gttsize + ttm.*</text>
+<text x="60" y="330" class="f h">EXAMPLE: A 59 GiB MODEL LOADED</text>
+<text x="60" y="412" class="f l">the carve-out fills first</text>
+<text x="611" y="412" class="f l">then the weights spill into GTT, at no measurable cost</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="Request path: a client calls the reverse proxy, the host firewall lets only the proxy reach port 8080, llama-server in router mode checks the API key and loads one model at a time, which runs over Vulkan on the GPU memory">
+<style>.f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}.t{font-size:19px;font-weight:700;fill:#e6edf3}.s{font-size:13px;fill:#8b949e}.l{font-size:14px;fill:#8b949e}.b{font-size:16px;font-weight:700;fill:#e6edf3}.h{font-size:14px;fill:#8b949e;letter-spacing:2px}.k{font-size:16px;font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1c2430"/></pattern></defs>
+<rect width="1200" height="430" rx="14" fill="#0a0e13"/><rect width="1200" height="430" rx="14" fill="url(#g)"/>
+<rect x="1" y="1" width="1198" height="428" rx="14" fill="none" stroke="#30363d" stroke-width="2"/>
+<path d="M260 123L337 123" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<text x="298" y="114" text-anchor="middle" class="f l">HTTPS</text>
+<path d="M560 123L637 123" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<text x="598" y="114" text-anchor="middle" class="f l">:8080</text>
+<path d="M860 123L937 123" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1050 166L1050 287" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<text x="1038" y="232" text-anchor="end" class="f l">--models-max 1</text>
+<path d="M940 333L863 333" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<path d="M640 333L563 333" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="80" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="40" y="90" width="4" height="66" fill="#56d4dd"/><text x="60" y="118" class="f t">Client</text><text x="60" y="142" class="f s">ask.py, a chat UI, curl</text>
+<rect x="340" y="80" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="340" y="90" width="4" height="66" fill="#56d4dd"/><text x="360" y="118" class="f t">Reverse proxy</text><text x="360" y="142" class="f s">optional; streaming on</text>
+<rect x="640" y="80" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="640" y="90" width="4" height="66" fill="#d29922"/><text x="660" y="118" class="f t">Host firewall</text><text x="660" y="142" class="f s">DOCKER-USER rules</text>
+<rect x="940" y="80" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="940" y="90" width="4" height="66" fill="#3fb950"/><text x="960" y="118" class="f t">llama-server</text><text x="960" y="142" class="f s">router mode, API key</text>
+<rect x="940" y="290" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="940" y="300" width="4" height="66" fill="#3fb950"/><text x="960" y="328" class="f t">One model loaded</text><text x="960" y="352" class="f s">presets in models.ini</text>
+<rect x="640" y="290" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="640" y="300" width="4" height="66" fill="#d29922"/><text x="660" y="328" class="f t">Vulkan / RADV</text><text x="660" y="352" class="f s">/dev/dri, render + video</text>
+<rect x="340" y="290" width="220" height="86" rx="10" fill="#161b22" stroke="#30363d" stroke-width="2"/><rect x="340" y="300" width="4" height="66" fill="#56d4dd"/><text x="360" y="328" class="f t">GPU memory</text><text x="360" y="352" class="f s">84 GiB: VRAM + GTT</text>
+<text x="40" y="50" class="f h">REQUEST</text>
+<text x="40" y="338" class="f h">INFERENCE</text>
+</svg>

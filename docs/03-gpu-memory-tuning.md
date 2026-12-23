@@ -12,6 +12,8 @@ Goal: raise GTT above its default and get back the RAM reserved by kdump.
 
 The operating system sees 46 GiB: the 48 of the carve-out are invisible to it.
 
+![Memory map: 48 GiB of carve-out plus 36 GiB of GTT give the GPU 84 GiB; a 59 GiB model fills the carve-out first, then spills into GTT](images/memory-map.svg)
+
 ## Starting point
 
 With the BIOS carve-out alone:
