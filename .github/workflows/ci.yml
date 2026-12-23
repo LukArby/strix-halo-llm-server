@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python syntax and tests
+        run: |
+          python3 -m py_compile bin/ask.py tests/check_repo.py
+          python3 -m unittest discover -s tests -v
+      - name: Repository checks
+        run: python3 tests/check_repo.py
+      - name: Compose file renders
+        working-directory: compose
+        run: |
+          cp .env.example .env
+          sed -i 's|^LLAMA_API_KEY=.*|LLAMA_API_KEY=ci-dummy|' .env
+          docker compose config --quiet

@@ -1,0 +1,85 @@
+name: llama-server
+
+services:
+  llama-server:
+    # Upstream llama.cpp, tag server-vulkan-b<build> (immutable), pinned by digest.
+    # Validate every image bump against the benchmark baseline (docs/06-benchmarks.md).
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13449@sha256:6b7b18816677eaf87d5ae6e9aec08f47d564557b0b463cadb7bf22ad3d2e889f
+    container_name: llama-server
+    # on-failure:3 instead of unless-stopped: a crash loop stops by itself
+    # instead of restarting forever and hammering memory.
+    restart: on-failure:3
+
+    # GPU memory taken from system RAM (GTT) counts neither in RSS nor in the
+    # cgroup: to the OOM killer this process looks small, so it kills others.
+    # 1000 = always the first victim; when it dies it frees the GPU buffers.
+    # (mem_limit would not help: GTT allocations do not go through the cgroup.)
+    oom_score_adj: 1000
+
+    # Router mode: enabled by NOT passing any model on the command line.
+    # Models are declared in config/models.ini.
+    # The upstream image already has llama-server as its entrypoint: flags only.
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --models-preset
+      - /config/models.ini
+      # One model loaded at a time: the large ones do not fit together.
+      - --models-max
+      - "1"
+      - --metrics
+
+    # required: true -> without the key file the container does NOT start,
+    # instead of starting open.
+    # /health and /v1/models stay public; /v1/chat/completions needs the key.
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      # Without this the router does not see the cache and downloads the models
+      # again inside the container (/root/.cache), losing them on every recreate.
+      HF_HOME: /models
+
+    # Numeric host GIDs: the group names do not exist inside the image.
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-991}"
+
+    ports:
+      - "${LLAMA_BIND:-127.0.0.1}:8080:8080"
+
+    volumes:
+      - ./config:/config:ro
+      # Host Hugging Face cache, shared by all models.
+      - ${HF_CACHE_DIR:?set HF_CACHE_DIR in .env}:/models
+
+    # Other stacks (a chat UI, for example) can join this network and reach
+    # the server as http://llama-server:8080.
+    networks:
+      - llm-net
+
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # In router mode /health answers 200 as soon as the router is up,
+    # even while the startup model is still loading.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+networks:
+  llm-net:
+    name: llm-net
